@@ -1,5 +1,5 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -37,7 +37,10 @@ function createHarness(hasUI: boolean, choices: string[] = []) {
 
 	async function result(command: string, id: string, isError: boolean, toolName: "bash" | "powershell" = "bash") {
 		for (const handler of handlers.get("tool_result") ?? []) {
-			await handler({ type: "tool_result", toolName, toolCallId: id, input: { command }, content: [], isError }, ctx);
+			await handler(
+				{ type: "tool_result", toolName, toolCallId: id, input: { command }, content: [], isError },
+				ctx,
+			);
 		}
 	}
 
@@ -73,7 +76,7 @@ describe("B-01 dangerous command policy", () => {
 		expect(assessDangerousCommand(command)?.diagnostic).toBeTruthy();
 	});
 
-	it.each(["git status", "npm install", "npm i example-package", "git push origin main", "ls -la", "echo safe"]) (
+	it.each(["git status", "npm install", "npm i example-package", "git push origin main", "ls -la", "echo safe"])(
 		"does not block ordinary command: %s",
 		(command) => {
 			expect(assessDangerousCommand(command)).toBeUndefined();
@@ -115,7 +118,7 @@ describe("B-01 extension behavior", () => {
 		expect(h.select).not.toHaveBeenCalled();
 	});
 
-	it.each(["git reset --hard HEAD~1", "git push --force origin main", "npm i -g example-package"]) (
+	it.each(["git reset --hard HEAD~1", "git push --force origin main", "npm i -g example-package"])(
 		"asks before executing %s and allows only an explicit one-time approval",
 		async (command) => {
 			const denied = createHarness(true, ["拒绝（推荐）"]);
