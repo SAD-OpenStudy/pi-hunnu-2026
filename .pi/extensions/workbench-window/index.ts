@@ -99,7 +99,10 @@ function parseStatusLine(line: string): WorkbenchRepoChange {
 }
 
 async function collectRepo(pi: ExtensionAPI, cwd: string): Promise<WorkbenchRepoView> {
-	const status = await pi.exec("git", ["status", "--porcelain=v1", "-b"], { cwd, timeout: 5000 });
+	const status = await pi.exec("git", ["-c", "core.quotePath=false", "status", "--porcelain=v1", "-b"], {
+		cwd,
+		timeout: 5000,
+	});
 	if (status.code !== 0) {
 		return {
 			available: false,
@@ -116,7 +119,7 @@ async function collectRepo(pi: ExtensionAPI, cwd: string): Promise<WorkbenchRepo
 	const changes = lines.map(parseStatusLine);
 
 	const [diff, log] = await Promise.all([
-		pi.exec("git", ["diff", "--stat"], { cwd, timeout: 5000 }),
+		pi.exec("git", ["-c", "core.quotePath=false", "diff", "--stat", "HEAD"], { cwd, timeout: 5000 }),
 		pi.exec("git", ["log", "-3", "--oneline"], { cwd, timeout: 5000 }),
 	]);
 
