@@ -1,0 +1,9 @@
+{
+  "number": 2,
+  "windowTitle": "Pi Workbench #5 Live Verification",
+  "capturedAt": "2026-12-10T07:44:51.598Z",
+  "command": "Pi 1.5.2 screenshot and missing-title verification",
+  "path": "evidence/screenshots/shot-002/image.png",
+  "metadataPath": "evidence/screenshots/shot-002/metadata.json",
+  "captionPath": "evidence/screenshots/shot-002/caption.md"
+}
