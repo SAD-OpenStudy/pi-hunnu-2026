@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-12T15:04:07.242Z",
+  "cwd": "C:\\Users\\czj52\\AppData\\Local\\Temp\\p8-boundary-6QD3XC",
+  "usage": {
+    "model": "deepseek-v4-pro",
+    "input": 0,
+    "output": 0,
+    "cost": 0,
+    "contextTokens": 0,
+    "contextWindow": 1000000,
+    "contextPercent": 0
+  },
+  "repo": {
+    "available": false,
+    "changes": [],
+    "diffStat": "",
+    "recent": [],
+    "reason": "fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "tasks": {
+    "available": true,
+    "tasks": [],
+    "progress": {
+      "currentStage": "init",
+      "currentStageLabel": "初始化",
+      "stageIndex": 1,
+      "totalTasks": 0,
+      "doneTasks": 0,
+      "inProgressTasks": 0,
+      "pendingTasks": 0,
+      "percent": 0,
+      "stages": [
+        {
+          "stage": "init",
+          "label": "初始化",
+          "total": 0,
+          "done": 0,
+          "inProgress": 0,
+          "pending": 0,
+          "isCurrent": true,
+          "completed": false
+        },
+        {
+          "stage": "execute",
+          "label": "执行取证",
+          "total": 0,
+          "done": 0,
+          "inProgress": 0,
+          "pending": 0,
+          "isCurrent": false,
+          "completed": false
+        },
+        {
+          "stage": "summary",
+          "label": "摘要",
+          "total": 0,
+          "done": 0,
+          "inProgress": 0,
+          "pending": 0,
+          "isCurrent": false,
+          "completed": false
+        },
+        {
+          "stage": "deliver",
+          "label": "交付",
+          "total": 0,
+          "done": 0,
+          "inProgress": 0,
+          "pending": 0,
+          "isCurrent": false,
+          "completed": false
+        }
+      ],
+      "completedItems": [],
+      "gaps": []
+    },
+    "summary": {
+      "generatedAt": "2026-12-12T15:04:06.146Z",
+      "startedAt": "2026-12-12T15:04:06.136Z",
+      "elapsedMs": 10,
+      "elapsedText": "< 1s",
+      "currentStage": "init",
+      "currentStageLabel": "初始化",
+      "completedTasks": [],
+      "pendingTasks": [],
+      "modifiedFiles": [],
+      "artifacts": [],
+      "unverifiedItems": [],
+      "markdown": "### 任务摘要\n- 当前阶段：初始化\n- 会话耗时：< 1s\n- 任务完成：0/0\n\n**改过的文件**\n- 暂无\n\n**产出物**\n- 暂无\n\n**未验证项 / 缺口**\n- 暂无"
+    },
+    "updatedAt": "2026-12-12T15:04:06.146Z"
+  }
+}

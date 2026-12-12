@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { commandWriteTargets } from "../../../.pi/extensions/workbench-evidence/command-paths.ts";
 import { redactCredentials } from "../../../.pi/extensions/workbench-evidence/credentials.ts";
 import { captureEvidence } from "../../../.pi/extensions/workbench-evidence/screenshot.ts";
 import { protectedWriteReason } from "../../../.pi/extensions/workbench-evidence/sensitive-paths.ts";
@@ -64,6 +65,26 @@ describe("B-02 write protection", () => {
 		const fixture = `ghp_${"a".repeat(36)}`;
 		expect(redactCredentials(`result: ${fixture}`)).toBe("result: [已脱敏]");
 		expect(redactCredentials('API_KEY="your_example_key_change_me"')).toBe('API_KEY="your_example_key_change_me"');
+	});
+});
+
+describe("B-02 command writes", () => {
+	it.each([
+		["echo test > .env", "bash", ".env"],
+		["printf test >> secrets/auth.json", "bash", "secrets/auth.json"],
+		["echo test | tee .env", "bash", ".env"],
+		["Set-Content -Path .env -Value test", "powershell", ".env"],
+		["Out-File -FilePath .git/config", "powershell", ".git/config"],
+		["Copy-Item source -Destination node_modules/pkg/index.js", "powershell", "node_modules/pkg/index.js"],
+		["New-Item -Path .ssh/key -ItemType File", "powershell", ".ssh/key"],
+	])("finds protected target in %s", (command, toolName, target) => {
+		expect(commandWriteTargets(command, toolName)).toContain(target);
+	});
+
+	it("keeps ordinary output and null targets out of the check", () => {
+		expect(commandWriteTargets("echo test > build.log", "bash")).toEqual(["build.log"]);
+		expect(commandWriteTargets("echo test > NUL", "bash")).toEqual([]);
+		expect(commandWriteTargets("echo test 2>&1", "bash")).toEqual([]);
 	});
 });
 

@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-12T16:17:28.739Z",
+  "current": {
+    "id": "01a26b0b-72f6-7206-9831-4faa473eb3df",
+    "name": "请用 Markdown 列出三件你能在这个仓库里做的事，标题加粗。",
+    "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-17-22-167Z_01a26b0b-72f6-7206-9831-4faa473eb3df.jsonl"
+  },
+  "conversations": [
+    {
+      "id": "01a26b0b-72f6-7206-9831-4faa473eb3df",
+      "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-17-22-167Z_01a26b0b-72f6-7206-9831-4faa473eb3df.jsonl",
+      "name": "请用 Markdown 列出三件你能在这个仓库里做的事，标题加粗。",
+      "preview": "请用 Markdown 列出三件你能在这个仓库里做的事，标题加粗。",
+      "updatedAt": "2026-12-12T16:17:24.668Z",
+      "messageCount": 2,
+      "current": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "8d914cd7",
+      "role": "user",
+      "text": "请用 Markdown 列出三件你能在这个仓库里做的事，标题加粗。",
+      "timestamp": "2026-12-12T16:17:24.672Z"
+    },
+    {
+      "id": "543c6ae0",
+      "role": "assistant",
+      "text": "**1. 读写与修改代码**\n\n可以读取、编辑、创建仓库内的文件，进行 bug 修复、功能开发、代码重构等。\n\n**2. 运行检查、测试与构建命令**\n\n可以执行 `npm run check`、`npm run build`、`./test.sh` 或特定测试文件，验证代码正确性并修复报错。\n\n**3. 审查与处理 GitHub issue / PR**\n\n可以用 `gh` 命令查看 issue、PR、diff 和评论，分析问题、提出修复，并按要求提交 changelog、commit、评论或关闭 issue。",
+      "timestamp": "2026-12-12T16:17:28.382Z"
+    }
+  ],
+  "busy": false,
+  "status": "空闲",
+  "state": {
+    "generatedAt": "2026-12-12T16:17:28.738Z",
+    "cwd": "C:\\Users\\czj52\\Desktop\\SAD\\workspace\\p8-work",
+    "usage": {
+      "model": "deepseek-v4-pro",
+      "input": 36,
+      "output": 309,
+      "cost": 0.0016935599999999998,
+      "contextTokens": 9945,
+      "contextWindow": 1000000,
+      "contextPercent": 0.9945
+    },
+    "repo": {
+      "available": true,
+      "branch": "practice08/polish",
+      "changes": [
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-evidence/capture-window.ps1"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-evidence/index.ts"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-window/README.md"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-window/index.ts"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-window/page.ts"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-window/server.ts"
+        },
+        {
+          "status": "M",
+          "path": ".pi/extensions/workbench-window/smoke.ts"
+        },
+        {
+          "status": "M",
+          "path": "packages/coding-agent/test/workbench-evidence-extension.test.ts"
+        },
+        {
+          "status": "??",
+          "path": ".pi/extensions/workbench-evidence/command-paths.ts"
+        },
+        {
+          "status": "??",
+          "path": "docs/evidence/practice-08/"
+        },
+        {
+          "status": "??",
+          "path": "docs/practice-08-acceptance.md"
+        }
+      ],
+      "diffStat": ".../workbench-evidence/capture-window.ps1          |   50 +-\n .pi/extensions/workbench-evidence/index.ts         |   32 +-\n .pi/extensions/workbench-window/README.md          |   38 +-\n .pi/extensions/workbench-window/index.ts           |  275 +++++-\n .pi/extensions/workbench-window/page.ts            | 1038 +++++++++++++++-----\n .pi/extensions/workbench-window/server.ts          |  119 ++-\n .pi/extensions/workbench-window/smoke.ts           |   55 +-\n .../test/workbench-evidence-extension.test.ts      |   21 +\n 8 files changed, 1348 insertions(+), 280 deletions(-)",
+      "recent": [
+        "707c9b0 Merge pull request #12 from SAD-OpenStudy/practice07/ottor1-sensitive-paths-screenshot",
+        "db27a40 Merge pull request #9 from SAD-OpenStudy/practice07/workbench-window",
+        "f5c46af feat(coding-agent): protect workbench paths and capture window evidence"
+      ]
+    },
+    "tasks": {
+      "available": true,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "验收演示任务",
+          "status": "pending",
+          "stage": "init",
+          "verified": false,
+          "createdAt": "2026-12-12T16:17:22.925Z",
+          "updatedAt": "2026-12-12T16:17:22.925Z"
+        }
+      ],
+      "progress": {
+        "currentStage": "init",
+        "currentStageLabel": "初始化",
+        "stageIndex": 1,
+        "totalTasks": 1,
+        "doneTasks": 0,
+        "inProgressTasks": 0,
+        "pendingTasks": 1,
+        "percent": 0,
+        "stages": [
+          {
+            "stage": "init",
+            "label": "初始化",
+            "total": 1,
+            "done": 0,
+            "inProgress": 0,
+            "pending": 1,
+            "isCurrent": true,
+            "completed": false
+          },
+          {
+            "stage": "execute",
+            "label": "执行取证",
+            "total": 0,
+            "done": 0,
+            "inProgress": 0,
+            "pending": 0,
+            "isCurrent": false,
+            "completed": false
+          },
+          {
+            "stage": "summary",
+            "label": "摘要",
+            "total": 0,
+            "done": 0,
+            "inProgress": 0,
+            "pending": 0,
+            "isCurrent": false,
+            "completed": false
+          },
+          {
+            "stage": "deliver",
+            "label": "交付",
+            "total": 0,
+            "done": 0,
+            "inProgress": 0,
+            "pending": 0,
+            "isCurrent": false,
+            "completed": false
+          }
+        ],
+        "completedItems": [],
+        "gaps": [
+          "#1 验收演示任务（待处理）"
+        ]
+      },
+      "summary": {
+        "generatedAt": "2026-12-12T16:17:28.570Z",
+        "startedAt": "2026-12-12T16:17:22.423Z",
+        "elapsedMs": 6147,
+        "elapsedText": "6s",
+        "currentStage": "init",
+        "currentStageLabel": "初始化",
+        "completedTasks": [],
+        "pendingTasks": [
+          {
+            "id": 1,
+            "title": "验收演示任务",
+            "status": "pending",
+            "stage": "init",
+            "verified": false,
+            "createdAt": "2026-12-12T16:17:22.925Z",
+            "updatedAt": "2026-12-12T16:17:22.925Z"
+          }
+        ],
+        "modifiedFiles": [],
+        "artifacts": [],
+        "unverifiedItems": [
+          "#1 验收演示任务（未完成）"
+        ],
+        "markdown": "### 任务摘要\n- 当前阶段：初始化\n- 会话耗时：6s\n- 任务完成：0/1\n\n**改过的文件**\n- 暂无\n\n**产出物**\n- 暂无\n\n**未验证项 / 缺口**\n- #1 验收演示任务（未完成）"
+      },
+      "updatedAt": "2026-12-12T16:17:28.570Z"
+    }
+  }
+}
