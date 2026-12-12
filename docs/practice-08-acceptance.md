@@ -3,7 +3,7 @@
 - 小组：SAD-OpenStudy（第 3 组）
 - 小组仓库：https://github.com/SAD-OpenStudy/pi-hunnu-2026
 - 课程版基线：`c3cc91632d0a1950fb122605b190233f2aa0006e`
-- 交付版本：`9f4f6a725a8ab9e7ab9980557d3f18187fe22e95`（tag `practice-08`）
+- 代码交付：`9f4f6a725a8ab9e7ab9980557d3f18187fe22e95`（PR #13）；验收版本：tag `practice-08`
 - 需求 Issue：https://github.com/SAD-OpenStudy/pi-hunnu-2026/issues/1
 - 看板：https://github.com/orgs/SAD-OpenStudy/projects/1
 
@@ -33,7 +33,7 @@
 ```powershell
 git clone https://github.com/SAD-OpenStudy/pi-hunnu-2026.git
 cd pi-hunnu-2026
-git checkout 9f4f6a725a8ab9e7ab9980557d3f18187fe22e95
+git checkout practice-08
 npm install --ignore-scripts
 npm run build
 ```
