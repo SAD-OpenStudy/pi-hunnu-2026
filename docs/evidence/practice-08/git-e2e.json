@@ -1,0 +1,11 @@
+﻿{
+  "beforeChanges": [
+    "??"
+  ],
+  "stagedChanges": [
+    "A "
+  ],
+  "diffHasA": true,
+  "afterChanges": 0,
+  "log": "p8 test commit"
+}

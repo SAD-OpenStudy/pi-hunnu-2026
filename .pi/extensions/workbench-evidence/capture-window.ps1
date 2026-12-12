@@ -35,6 +35,10 @@ public static class WorkbenchWindowCapture {
     [DllImport("user32.dll")]
     private static extern bool PrintWindow(IntPtr handle, IntPtr deviceContext, uint flags);
     [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr handle);
+    [DllImport("user32.dll")]
+    private static extern bool BringWindowToTop(IntPtr handle);
+    [DllImport("user32.dll")]
     private static extern IntPtr GetWindowDpiAwarenessContext(IntPtr handle);
     [DllImport("user32.dll")]
     private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
@@ -62,6 +66,27 @@ public static class WorkbenchWindowCapture {
         finally { if (previous != IntPtr.Zero) SetThreadDpiAwarenessContext(previous); }
     }
 
+    private static bool IsBlank(Bitmap bitmap) {
+        int left = bitmap.Width / 10;
+        int right = bitmap.Width - left;
+        int top = bitmap.Height / 8;
+        int bottom = bitmap.Height - top;
+        int stepX = Math.Max(1, (right - left) / 24);
+        int stepY = Math.Max(1, (bottom - top) / 24);
+        int min = 255;
+        int max = 0;
+        for (int y = top; y < bottom; y += stepY) {
+            for (int x = left; x < right; x += stepX) {
+                Color color = bitmap.GetPixel(x, y);
+                int luminance = (color.R + color.G + color.B) / 3;
+                if (luminance < min) min = luminance;
+                if (luminance > max) max = luminance;
+                if (max - min > 18) return false;
+            }
+        }
+        return true;
+    }
+
     private static void SaveBitmap(IntPtr handle, string path) {
         Rect bounds;
         if (!IsWindowVisible(handle) || IsIconic(handle) || !GetWindowRect(handle, out bounds))
@@ -70,14 +95,23 @@ public static class WorkbenchWindowCapture {
         int height = bounds.Bottom - bounds.Top;
         if (width <= 0 || height <= 0)
             throw new InvalidOperationException("The selected window has no visible area.");
-        using (var bitmap = new Bitmap(width, height, PixelFormat.Format24bppRgb))
-        using (var graphics = Graphics.FromImage(bitmap)) {
-            IntPtr context = graphics.GetHdc();
-            bool captured;
-            try { captured = PrintWindow(handle, context, 2); }
-            finally { graphics.ReleaseHdc(context); }
-            if (!captured)
-                throw new InvalidOperationException("Windows could not render the selected window.");
+        using (var bitmap = new Bitmap(width, height, PixelFormat.Format24bppRgb)) {
+            using (var graphics = Graphics.FromImage(bitmap)) {
+                IntPtr context = graphics.GetHdc();
+                bool captured;
+                try { captured = PrintWindow(handle, context, 2); }
+                finally { graphics.ReleaseHdc(context); }
+                if (!captured || IsBlank(bitmap)) {
+                    // Chromium and some GPU-rendered windows return a blank
+                    // PrintWindow surface; capture the visible screen area instead.
+                    SetForegroundWindow(handle);
+                    BringWindowToTop(handle);
+                    System.Threading.Thread.Sleep(160);
+                    using (var screen = Graphics.FromImage(bitmap)) {
+                        screen.CopyFromScreen(bounds.Left, bounds.Top, 0, 0, bitmap.Size, CopyPixelOperation.SourceCopy);
+                    }
+                }
+            }
             bitmap.Save(path, ImageFormat.Png);
         }
     }

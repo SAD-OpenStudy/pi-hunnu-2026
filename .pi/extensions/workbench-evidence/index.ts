@@ -5,11 +5,16 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { WORKBENCH_EVENTS } from "../workbench-tasks/contracts.ts";
+import { commandWriteTargets } from "./command-paths.ts";
 import { redactCredentials } from "./credentials.ts";
 import { captureEvidence, type ScreenshotResult } from "./screenshot.ts";
 import { protectedWriteReason } from "./sensitive-paths.ts";
 
 const USAGE = '用法 /shot "窗口标题" --command "对应命令"';
+
+function commandFromInput(input: Record<string, unknown>): string {
+	return typeof input.command === "string" ? input.command : "";
+}
 
 function unquote(value: string): string {
 	const text = value.trim();
@@ -33,13 +38,26 @@ function outputFor(result: ScreenshotResult): string {
 
 export default function workbenchEvidence(pi: ExtensionAPI) {
 	pi.on("tool_call", async (event, ctx) => {
-		if (!isToolCallEventType("write", event) && !isToolCallEventType("edit", event)) return;
-		const rule = await protectedWriteReason(event.input.path, ctx.cwd);
-		if (!rule) return;
-		const target = redactCredentials(event.input.path);
-		const reason = "B-02 已拒绝写入 " + target + "（" + rule + "）。请使用普通源码路径或配置示例。";
-		if (ctx.hasUI) ctx.ui.notify(reason, "warning");
-		return { block: true, reason };
+		if (isToolCallEventType("write", event) || isToolCallEventType("edit", event)) {
+			const rule = await protectedWriteReason(event.input.path, ctx.cwd);
+			if (!rule) return;
+			const target = redactCredentials(event.input.path);
+			const reason = "B-02 已拒绝写入 " + target + "（" + rule + "）。请使用普通源码路径或配置示例。";
+			if (ctx.hasUI) ctx.ui.notify(reason, "warning");
+			return { block: true, reason };
+		}
+		if (event.toolName !== "bash" && event.toolName !== "powershell") return;
+		const command = commandFromInput(event.input);
+		if (!command) return;
+		for (const candidate of commandWriteTargets(command, event.toolName)) {
+			const rule = await protectedWriteReason(candidate, ctx.cwd);
+			if (!rule) continue;
+			const target = redactCredentials(candidate);
+			const reason =
+				"B-02 已拒绝写入 " + target + "（" + rule + "，命令写入）。请改用普通源码路径或配置示例。";
+			if (ctx.hasUI) ctx.ui.notify(reason, "warning");
+			return { block: true, reason };
+		}
 	});
 
 	pi.on("tool_result", (event) => {

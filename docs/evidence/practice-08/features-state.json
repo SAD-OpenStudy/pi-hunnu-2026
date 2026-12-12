@@ -1,0 +1,853 @@
+{
+  "initial": {
+    "generatedAt": "2026-12-12T16:30:56.585Z",
+    "current": {
+      "id": "01a26b17-d876-7641-a2be-686ed67da908",
+      "name": "新对话",
+      "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl"
+    },
+    "conversations": [
+      {
+        "id": "01a26b17-d876-7641-a2be-686ed67da908",
+        "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl",
+        "name": "新对话",
+        "preview": "",
+        "updatedAt": "2026-12-12T16:30:56.402Z",
+        "messageCount": 0,
+        "current": true
+      }
+    ],
+    "messages": [],
+    "busy": false,
+    "status": "空闲",
+    "settings": {
+      "model": {
+        "provider": "deepseek",
+        "id": "deepseek-v4-pro",
+        "name": "DeepSeek V4 Pro"
+      },
+      "models": [
+        {
+          "provider": "deepseek",
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "reasoning": true,
+          "contextWindow": 1000000
+        },
+        {
+          "provider": "deepseek",
+          "id": "deepseek-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "contextWindow": 1000000
+        }
+      ],
+      "thinkingLevel": "high",
+      "thinkingLevels": [
+        "off",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "state": {
+      "generatedAt": "2026-12-12T16:30:56.585Z",
+      "cwd": "C:\\Users\\czj52\\Desktop\\SAD\\workspace\\p8-work",
+      "usage": {
+        "model": "deepseek-v4-pro",
+        "input": 0,
+        "output": 0,
+        "cost": 0,
+        "contextTokens": 0,
+        "contextWindow": 1000000,
+        "contextPercent": 0
+      },
+      "repo": {
+        "available": true,
+        "branch": "practice08/polish",
+        "changes": [
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/capture-window.ps1"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/README.md"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/page.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/server.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/smoke.ts"
+          },
+          {
+            "status": " M",
+            "path": "packages/coding-agent/test/workbench-evidence-extension.test.ts"
+          },
+          {
+            "status": "??",
+            "path": ".pi/extensions/workbench-evidence/command-paths.ts"
+          },
+          {
+            "status": "??",
+            "path": "docs/evidence/practice-08/"
+          },
+          {
+            "status": "??",
+            "path": "docs/practice-08-acceptance.md"
+          }
+        ],
+        "diffStat": ".../workbench-evidence/capture-window.ps1          |   50 +-\n .pi/extensions/workbench-evidence/index.ts         |   32 +-\n .pi/extensions/workbench-window/README.md          |   46 +-\n .pi/extensions/workbench-window/index.ts           |  490 ++++++-\n .pi/extensions/workbench-window/page.ts            | 1478 +++++++++++++++++---\n .pi/extensions/workbench-window/server.ts          |  238 +++-\n .pi/extensions/workbench-window/smoke.ts           |   61 +-\n .../test/workbench-evidence-extension.test.ts      |   21 +\n 8 files changed, 2139 insertions(+), 277 deletions(-)",
+        "recent": [
+          "707c9b0 Merge pull request #12 from SAD-OpenStudy/practice07/ottor1-sensitive-paths-screenshot",
+          "db27a40 Merge pull request #9 from SAD-OpenStudy/practice07/workbench-window",
+          "f5c46af feat(coding-agent): protect workbench paths and capture window evidence"
+        ]
+      },
+      "tasks": {
+        "available": true,
+        "tasks": [],
+        "progress": {
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "stageIndex": 1,
+          "totalTasks": 0,
+          "doneTasks": 0,
+          "inProgressTasks": 0,
+          "pendingTasks": 0,
+          "percent": 0,
+          "stages": [
+            {
+              "stage": "init",
+              "label": "初始化",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": true,
+              "completed": false
+            },
+            {
+              "stage": "execute",
+              "label": "执行取证",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "summary",
+              "label": "摘要",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "deliver",
+              "label": "交付",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            }
+          ],
+          "completedItems": [],
+          "gaps": []
+        },
+        "summary": {
+          "generatedAt": "2026-12-12T16:30:54.986Z",
+          "startedAt": "2026-12-12T16:30:54.980Z",
+          "elapsedMs": 6,
+          "elapsedText": "< 1s",
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "completedTasks": [],
+          "pendingTasks": [],
+          "modifiedFiles": [],
+          "artifacts": [],
+          "unverifiedItems": [],
+          "markdown": "### 任务摘要\n- 当前阶段：初始化\n- 会话耗时：< 1s\n- 任务完成：0/0\n\n**改过的文件**\n- 暂无\n\n**产出物**\n- 暂无\n\n**未验证项 / 缺口**\n- 暂无"
+        },
+        "updatedAt": "2026-12-12T16:30:54.986Z"
+      }
+    }
+  },
+  "switchedModel": {
+    "provider": "deepseek",
+    "id": "deepseek-flash",
+    "name": "DeepSeek V4.1 Flash"
+  },
+  "thinking": {
+    "generatedAt": "2026-12-12T16:30:58.948Z",
+    "current": {
+      "id": "01a26b17-d876-7641-a2be-686ed67da908",
+      "name": "新对话",
+      "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl"
+    },
+    "conversations": [
+      {
+        "id": "01a26b17-d876-7641-a2be-686ed67da908",
+        "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl",
+        "name": "新对话",
+        "preview": "",
+        "updatedAt": "2026-12-12T16:30:56.402Z",
+        "messageCount": 0,
+        "current": true
+      }
+    ],
+    "messages": [],
+    "busy": false,
+    "status": "空闲",
+    "settings": {
+      "model": {
+        "provider": "deepseek",
+        "id": "deepseek-v4-pro",
+        "name": "DeepSeek V4 Pro"
+      },
+      "models": [
+        {
+          "provider": "deepseek",
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "reasoning": true,
+          "contextWindow": 1000000
+        },
+        {
+          "provider": "deepseek",
+          "id": "deepseek-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "contextWindow": 1000000
+        }
+      ],
+      "thinkingLevel": "off",
+      "thinkingLevels": [
+        "off",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "state": {
+      "generatedAt": "2026-12-12T16:30:58.948Z",
+      "cwd": "C:\\Users\\czj52\\Desktop\\SAD\\workspace\\p8-work",
+      "usage": {
+        "model": "deepseek-v4-pro",
+        "input": 0,
+        "output": 0,
+        "cost": 0,
+        "contextTokens": 0,
+        "contextWindow": 1000000,
+        "contextPercent": 0
+      },
+      "repo": {
+        "available": true,
+        "branch": "practice08/polish",
+        "changes": [
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/capture-window.ps1"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/README.md"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/page.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/server.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/smoke.ts"
+          },
+          {
+            "status": " M",
+            "path": "packages/coding-agent/test/workbench-evidence-extension.test.ts"
+          },
+          {
+            "status": "??",
+            "path": ".pi/extensions/workbench-evidence/command-paths.ts"
+          },
+          {
+            "status": "??",
+            "path": "docs/evidence/practice-08/"
+          },
+          {
+            "status": "??",
+            "path": "docs/practice-08-acceptance.md"
+          }
+        ],
+        "diffStat": ".../workbench-evidence/capture-window.ps1          |   50 +-\n .pi/extensions/workbench-evidence/index.ts         |   32 +-\n .pi/extensions/workbench-window/README.md          |   46 +-\n .pi/extensions/workbench-window/index.ts           |  490 ++++++-\n .pi/extensions/workbench-window/page.ts            | 1478 +++++++++++++++++---\n .pi/extensions/workbench-window/server.ts          |  238 +++-\n .pi/extensions/workbench-window/smoke.ts           |   61 +-\n .../test/workbench-evidence-extension.test.ts      |   21 +\n 8 files changed, 2139 insertions(+), 277 deletions(-)",
+        "recent": [
+          "707c9b0 Merge pull request #12 from SAD-OpenStudy/practice07/ottor1-sensitive-paths-screenshot",
+          "db27a40 Merge pull request #9 from SAD-OpenStudy/practice07/workbench-window",
+          "f5c46af feat(coding-agent): protect workbench paths and capture window evidence"
+        ]
+      },
+      "tasks": {
+        "available": true,
+        "tasks": [],
+        "progress": {
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "stageIndex": 1,
+          "totalTasks": 0,
+          "doneTasks": 0,
+          "inProgressTasks": 0,
+          "pendingTasks": 0,
+          "percent": 0,
+          "stages": [
+            {
+              "stage": "init",
+              "label": "初始化",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": true,
+              "completed": false
+            },
+            {
+              "stage": "execute",
+              "label": "执行取证",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "summary",
+              "label": "摘要",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "deliver",
+              "label": "交付",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            }
+          ],
+          "completedItems": [],
+          "gaps": []
+        },
+        "summary": {
+          "generatedAt": "2026-12-12T16:30:54.986Z",
+          "startedAt": "2026-12-12T16:30:54.980Z",
+          "elapsedMs": 6,
+          "elapsedText": "< 1s",
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "completedTasks": [],
+          "pendingTasks": [],
+          "modifiedFiles": [],
+          "artifacts": [],
+          "unverifiedItems": [],
+          "markdown": "### 任务摘要\n- 当前阶段：初始化\n- 会话耗时：< 1s\n- 任务完成：0/0\n\n**改过的文件**\n- 暂无\n\n**产出物**\n- 暂无\n\n**未验证项 / 缺口**\n- 暂无"
+        },
+        "updatedAt": "2026-12-12T16:30:54.986Z"
+      }
+    }
+  },
+  "files": {
+    "files": [
+      {
+        "path": "README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p2/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p3/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p2-mac/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/ai/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p3/docs/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/env/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/mcp/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/tui/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/agent/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/evals/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/schema/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/durable/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/codemode/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/telemetry/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p3/docs/slices/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/ai/catalog/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p3/docs/archive/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/tui/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/web/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/data/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/host/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/jobs/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/link/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/delta/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/react/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/state/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/store/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p2/docs/p3-functions/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/remote/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/tui/native/linux/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/tui/native/win32/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/tui/native/darwin/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/app/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/tui/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/surfaces/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/contracts/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/documents/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/http/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/registries/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": ".pi/extensions/workbench-window/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/docs/p3-features/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/plugins/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/workers/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": ".pi/extensions/workbench-metrics/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/chord/src/node/surfaces/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/test/suite/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/sdk/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/codemode/examples/cloudflare/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": ".pi/extensions/dangerous-operation-guard/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "apps/p2/plugins/terminals/vendor/ghostty/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/extensions/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/test/mcp-conformance/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/schema/test/fixtures/meta-schemas/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/extensions/subagent/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/extensions/plan-mode/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/schema/test/fixtures/json-schema-test-suite/README.md",
+        "name": "README.md"
+      },
+      {
+        "path": "packages/coding-agent/examples/extensions/doom-overlay/README.md",
+        "name": "README.md"
+      }
+    ]
+  },
+  "replied": {
+    "generatedAt": "2026-12-12T16:31:00.266Z",
+    "current": {
+      "id": "01a26b17-d876-7641-a2be-686ed67da908",
+      "name": "只回复：file-ok",
+      "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl"
+    },
+    "conversations": [
+      {
+        "id": "01a26b17-d876-7641-a2be-686ed67da908",
+        "path": "C:\\Users\\czj52\\.pi\\agent\\sessions\\--C--Users-czj52-Desktop-SAD-workspace-p8-work--\\2026-12-12T16-30-54-582Z_01a26b17-d876-7641-a2be-686ed67da908.jsonl",
+        "name": "只回复：file-ok",
+        "preview": "只回复：file-ok",
+        "updatedAt": "2026-12-12T16:30:59.173Z",
+        "messageCount": 2,
+        "current": true
+      }
+    ],
+    "messages": [
+      {
+        "id": "1f467756",
+        "role": "user",
+        "text": "只回复：file-ok",
+        "timestamp": "2026-12-12T16:30:59.177Z",
+        "files": [
+          "README.md"
+        ]
+      },
+      {
+        "id": "f1293290",
+        "role": "assistant",
+        "text": "file-ok",
+        "timestamp": "2026-12-12T16:30:59.733Z"
+      }
+    ],
+    "busy": false,
+    "status": "空闲",
+    "settings": {
+      "model": {
+        "provider": "deepseek",
+        "id": "deepseek-v4-pro",
+        "name": "DeepSeek V4 Pro"
+      },
+      "models": [
+        {
+          "provider": "deepseek",
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "reasoning": true,
+          "contextWindow": 1000000
+        },
+        {
+          "provider": "deepseek",
+          "id": "deepseek-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "contextWindow": 1000000
+        }
+      ],
+      "thinkingLevel": "off",
+      "thinkingLevels": [
+        "off",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "state": {
+      "generatedAt": "2026-12-12T16:31:00.266Z",
+      "cwd": "C:\\Users\\czj52\\Desktop\\SAD\\workspace\\p8-work",
+      "usage": {
+        "model": "deepseek-v4-pro",
+        "input": 124,
+        "output": 3,
+        "cost": 0.000704968,
+        "contextTokens": 12159,
+        "contextWindow": 1000000,
+        "contextPercent": 1.2159
+      },
+      "repo": {
+        "available": true,
+        "branch": "practice08/polish",
+        "changes": [
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/capture-window.ps1"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-evidence/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/README.md"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/index.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/page.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/server.ts"
+          },
+          {
+            "status": " M",
+            "path": ".pi/extensions/workbench-window/smoke.ts"
+          },
+          {
+            "status": " M",
+            "path": "packages/coding-agent/test/workbench-evidence-extension.test.ts"
+          },
+          {
+            "status": "??",
+            "path": ".pi/extensions/workbench-evidence/command-paths.ts"
+          },
+          {
+            "status": "??",
+            "path": "docs/evidence/practice-08/"
+          },
+          {
+            "status": "??",
+            "path": "docs/practice-08-acceptance.md"
+          }
+        ],
+        "diffStat": ".../workbench-evidence/capture-window.ps1          |   50 +-\n .pi/extensions/workbench-evidence/index.ts         |   32 +-\n .pi/extensions/workbench-window/README.md          |   46 +-\n .pi/extensions/workbench-window/index.ts           |  490 ++++++-\n .pi/extensions/workbench-window/page.ts            | 1478 +++++++++++++++++---\n .pi/extensions/workbench-window/server.ts          |  238 +++-\n .pi/extensions/workbench-window/smoke.ts           |   61 +-\n .../test/workbench-evidence-extension.test.ts      |   21 +\n 8 files changed, 2139 insertions(+), 277 deletions(-)",
+        "recent": [
+          "707c9b0 Merge pull request #12 from SAD-OpenStudy/practice07/ottor1-sensitive-paths-screenshot",
+          "db27a40 Merge pull request #9 from SAD-OpenStudy/practice07/workbench-window",
+          "f5c46af feat(coding-agent): protect workbench paths and capture window evidence"
+        ]
+      },
+      "tasks": {
+        "available": true,
+        "tasks": [],
+        "progress": {
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "stageIndex": 1,
+          "totalTasks": 0,
+          "doneTasks": 0,
+          "inProgressTasks": 0,
+          "pendingTasks": 0,
+          "percent": 0,
+          "stages": [
+            {
+              "stage": "init",
+              "label": "初始化",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": true,
+              "completed": false
+            },
+            {
+              "stage": "execute",
+              "label": "执行取证",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "summary",
+              "label": "摘要",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            },
+            {
+              "stage": "deliver",
+              "label": "交付",
+              "total": 0,
+              "done": 0,
+              "inProgress": 0,
+              "pending": 0,
+              "isCurrent": false,
+              "completed": false
+            }
+          ],
+          "completedItems": [],
+          "gaps": []
+        },
+        "summary": {
+          "generatedAt": "2026-12-12T16:30:59.929Z",
+          "startedAt": "2026-12-12T16:30:54.980Z",
+          "elapsedMs": 4949,
+          "elapsedText": "4s",
+          "currentStage": "init",
+          "currentStageLabel": "初始化",
+          "completedTasks": [],
+          "pendingTasks": [],
+          "modifiedFiles": [],
+          "artifacts": [],
+          "unverifiedItems": [],
+          "markdown": "### 任务摘要\n- 当前阶段：初始化\n- 会话耗时：4s\n- 任务完成：0/0\n\n**改过的文件**\n- 暂无\n\n**产出物**\n- 暂无\n\n**未验证项 / 缺口**\n- 暂无"
+        },
+        "updatedAt": "2026-12-12T16:30:59.929Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[P4] Agent 即将请求模型
+[P4] 工具结果已加入上下文
+[P4] Agent 即将请求模型
+两项结果：
+
+1. **`P8-shot-test.txt` 第一行**：`Pi workbench acceptance screenshot target`
+2. **`echo regression-ok` 输出**：`regression-ok`
+exit=0

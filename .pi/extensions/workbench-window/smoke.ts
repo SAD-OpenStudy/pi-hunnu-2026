@@ -6,7 +6,12 @@
  */
 
 import assert from "node:assert/strict";
-import { startWorkbenchServer, type WorkbenchState } from "./server.ts";
+import {
+	startWorkbenchServer,
+	type WorkbenchChatAction,
+	type WorkbenchChatView,
+	type WorkbenchState,
+} from "./server.ts";
 
 const state: WorkbenchState = {
 	generatedAt: new Date().toISOString(),
@@ -57,9 +62,44 @@ const state: WorkbenchState = {
 	},
 };
 
+let lastAction: WorkbenchChatAction | undefined;
+
 const handle = await startWorkbenchServer({
 	pageHtml: "<!doctype html><html><head><title>smoke</title></head><body>ok</body></html>",
 	getState: async () => state,
+	getChat: async (): Promise<WorkbenchChatView> => ({
+		generatedAt: new Date().toISOString(),
+		current: { id: "session-1", name: "smoke chat", path: "session.jsonl" },
+		conversations: [
+			{
+				id: "session-1",
+				path: "session.jsonl",
+				name: "smoke chat",
+				preview: "hello",
+				updatedAt: new Date().toISOString(),
+				messageCount: 2,
+				current: true,
+			},
+		],
+		messages: [
+			{ id: "m1", role: "user", text: "hello", timestamp: new Date().toISOString() },
+			{ id: "m2", role: "assistant", text: "hi", timestamp: new Date().toISOString() },
+		],
+		busy: false,
+		status: "空闲",
+		settings: {
+			model: { provider: "smoke", id: "model", name: "Smoke Model" },
+			models: [{ provider: "smoke", id: "model", name: "Smoke Model", reasoning: true, contextWindow: 1000 }],
+			thinkingLevel: "off",
+			thinkingLevels: ["off", "low", "high"],
+			commands: [{ name: "tasks", description: "tasks" }],
+		},
+		stats: { turns: 1, steps: 2, tokensPerSecond: 12, totalTokens: 120, cacheHitPercent: 80, contextPercent: 12, cost: 0.001 },
+		state,
+	}),
+	onChatAction: async (action: WorkbenchChatAction) => {
+		lastAction = action;
+	},
 });
 
 try {
@@ -78,6 +118,27 @@ try {
 	assert.equal(payload.repo.branch, "main");
 	assert.equal(payload.usage.input, 100);
 	assert.equal(payload.tasks.progress?.percent, 100);
+
+	const chatResponse = await fetch(`${base}/api/chat?token=${handle.token}`);
+	assert.equal(chatResponse.status, 200);
+	const chat = (await chatResponse.json()) as WorkbenchChatView;
+	assert.equal(chat.current.name, "smoke chat");
+	assert.equal(chat.messages.length, 2);
+
+	const postResponse = await fetch(`${base}/api/chat?token=${handle.token}`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ action: "send", text: "next" }),
+	});
+	assert.equal(postResponse.status, 200);
+	assert.deepEqual(lastAction, { action: "send", text: "next" });
+
+	const unauthorizedChat = await fetch(`${base}/api/chat`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ action: "send", text: "blocked" }),
+	});
+	assert.equal(unauthorizedChat.status, 401);
 
 	const missing = await fetch(`${base}/missing?token=${handle.token}`);
 	assert.equal(missing.status, 404);

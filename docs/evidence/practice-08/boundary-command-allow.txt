@@ -1,0 +1,8 @@
+[P4] Agent 即将请求模型
+[P4] 工具结果已加入上下文
+[P4] Agent 即将请求模型
+命令已执行成功（无输出，退出码正常）。
+
+现在 `build.log` 位于 `C:/Users/czj52/AppData/Local/Temp/p8-command-allow/build.log`，内容为 `ok`。
+exit=0
+exists=True
